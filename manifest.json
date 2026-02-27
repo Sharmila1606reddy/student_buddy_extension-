@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "Student Buddy",
+  "description": "AI-powered learning assistant for educational websites",
+  "version": "1.0.0",
+
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+
+"host_permissions": [
+  "https://student-buddy-api.onrender.com/*",
+    "https://www.youtube.com/*",
+  "https://www.coursera.org/*",
+  "https://www.leetcode.org/*",
+  "https://www.hackerrank.com/*",
+  "https://www.udemy.com/*"
+],
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.youtube.com/*",
+        "*://*.leetcode.com/*",
+        "*://*.coursera.org/*",
+        "*://github.com/*",
+        "*://*.hackerrank.com/*",
+        "*://*.udemy.com/*"
+      ],
+      "js": ["contentScript.js"]
+    }
+  ],
+
+
+  "action": {
+    "default_title": "Student Buddy"
+  },
+  "web_accessible_resources": [
+  {
+    "resources": ["injected/main.js"],
+    "matches": ["<all_urls>"]
+  }
+]
+}
